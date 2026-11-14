@@ -1,0 +1,20 @@
+{
+  "_comment": "Filter policy for building rules.json from Maigret data.json. Edit here, then re-run build_rules.",
+  "excluded_tags": [
+    "dating", "porn", "erotic", "webcam",
+    "religion", "medicine", "psychology", "parenting", "esoteric",
+    "gambling", "firearms", "military",
+    "cybercriminal", "torrent", "tor", "i2p"
+  ],
+  "excluded_tag_reasons": {
+    "dating/porn/erotic/webcam": "Art. 9 DSGVO (sexual life/orientation), store age rating",
+    "religion/esoteric": "Art. 9 DSGVO (religious beliefs)",
+    "medicine/psychology/parenting": "Art. 9 DSGVO (health data)",
+    "gambling/firearms/military": "reputational harm, store policies",
+    "cybercriminal/torrent/tor/i2p": "illegal or anonymity-network context"
+  },
+  "excluded_protocols": ["tor", "i2p", "dns"],
+  "excluded_protections": ["login"],
+  "excluded_names": [],
+  "tier1_max_rank": 5000
+}

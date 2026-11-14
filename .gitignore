@@ -1,0 +1,11 @@
+detector/vendor_data/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+selfcheck*.json
+.venv/
+node_modules/
+.next/
+.env*
+!.env.example
+.DS_Store
