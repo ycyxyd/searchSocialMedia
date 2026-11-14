@@ -17,6 +17,8 @@ out, returned or stored.
 
 ## Setup
 
+All commands below run inside `detector/`.
+
 ```bash
 pip install -e ".[dev]"
 pytest
