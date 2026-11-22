@@ -1,0 +1,4 @@
+# Usernames whose owners objected to checks (Art. 21 GDPR).
+# One SHA-256 hash of the lowercased username per line. Never store the name itself here.
+# Add an entry with:  node scripts/opt-out-hash.mjs <username> --add
+# Then re-export the app rules and sync the core (see docs/release/RELEASE_CHECKLIST.md).

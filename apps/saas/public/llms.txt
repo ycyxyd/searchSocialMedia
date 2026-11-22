@@ -1,0 +1,42 @@
+# globalNameSearch
+
+> Checks whether a username, brand or project name is still available on 627 websites (Instagram, TikTok, YouTube, GitHub and more), plus domains and trademark registers. Only availability is checked; profile content is never read or stored.
+
+## Pages
+
+- [Check a name](https://globalnamesearch.example/check): free check on popular platforms, full scan of all sites with an account
+- [Pricing](https://globalnamesearch.example/pricing): Pro plan with unlimited full scans
+- [Facebook username checker](https://globalnamesearch.example/check/facebook)
+- [YouTube username checker](https://globalnamesearch.example/check/youtube)
+- [Instagram username checker](https://globalnamesearch.example/check/instagram)
+- [LinkedIn username checker](https://globalnamesearch.example/check/linkedin)
+- [GitHub username checker](https://globalnamesearch.example/check/github)
+- [Pinterest username checker](https://globalnamesearch.example/check/pinterest)
+- [TikTok username checker](https://globalnamesearch.example/check/tiktok)
+- [Telegram username checker](https://globalnamesearch.example/check/telegram)
+- [Reddit username checker](https://globalnamesearch.example/check/reddit)
+- [Tumblr username checker](https://globalnamesearch.example/check/tumblr)
+- [Spotify username checker](https://globalnamesearch.example/check/spotify)
+- [Flickr username checker](https://globalnamesearch.example/check/flickr)
+- [Medium username checker](https://globalnamesearch.example/check/medium)
+- [SoundCloud username checker](https://globalnamesearch.example/check/soundcloud)
+- [VK username checker](https://globalnamesearch.example/check/vk)
+- [linktr.ee username checker](https://globalnamesearch.example/check/linktr-ee)
+- [GitLab username checker](https://globalnamesearch.example/check/gitlab)
+- [Twitch username checker](https://globalnamesearch.example/check/twitch)
+- [Behance username checker](https://globalnamesearch.example/check/behance)
+- [Bluesky username checker](https://globalnamesearch.example/check/bluesky)
+- [Substack username checker](https://globalnamesearch.example/check/substack)
+- [DailyMotion username checker](https://globalnamesearch.example/check/dailymotion)
+- [Bandcamp username checker](https://globalnamesearch.example/check/bandcamp)
+- [Imgur username checker](https://globalnamesearch.example/check/imgur)
+- [Dribbble username checker](https://globalnamesearch.example/check/dribbble)
+- [Threads username checker](https://globalnamesearch.example/check/threads)
+- [Snapchat username checker](https://globalnamesearch.example/check/snapchat)
+- [Steam username checker](https://globalnamesearch.example/check/steam)
+- [Kick username checker](https://globalnamesearch.example/check/kick)
+
+## Policies
+
+- [Privacy policy](https://globalnamesearch.example/privacy)
+- [Terms](https://globalnamesearch.example/terms)
