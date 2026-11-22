@@ -1,7 +1,7 @@
-!.env.example
 *.egg-info/
 .DS_Store
 .env*
+!.env*.example
 .next/
 .pytest_cache/
 .venv/

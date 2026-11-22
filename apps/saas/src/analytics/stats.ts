@@ -1,4 +1,5 @@
 import { type DailyStats } from "wasp/entities";
+import { env } from "wasp/server";
 import { type CalculateDailyStatsJob } from "wasp/server/jobs";
 import {
   getDailyPageViews,
@@ -51,7 +52,10 @@ export const calculateDailyStatsJob: CalculateDailyStatsJob<
 
     const totalRevenue = await paymentProcessor.fetchTotalRevenue();
 
-    const { totalViews, prevDayViewsChangePercent } = await getDailyPageViews();
+    const analyticsConfigured = !!env.PLAUSIBLE_API_KEY && !!env.PLAUSIBLE_SITE_ID;
+    const { totalViews, prevDayViewsChangePercent } = analyticsConfigured
+      ? await getDailyPageViews()
+      : { totalViews: 0, prevDayViewsChangePercent: "0" };
 
     let dailyStats = await context.entities.DailyStats.findUnique({
       where: {
@@ -90,7 +94,7 @@ export const calculateDailyStatsJob: CalculateDailyStatsJob<
         },
       });
     }
-    const sources = await getSources();
+    const sources = analyticsConfigured ? await getSources() : [];
 
     for (const source of sources) {
       let visitors = source.visitors;

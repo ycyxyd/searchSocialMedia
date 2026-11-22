@@ -175,3 +175,14 @@ describe("rule sets", () => {
     expect(newerRuleSet(newer, null).version).toBe("2026.11.20");
   });
 });
+
+describe("rule set opt-out list", () => {
+  const base = { version: "2026.1.1", count: 1, popular: 0, source: { project: "x", file: "y", sha256: "z" } };
+  const rule = { id: "a", name: "A", url: "https://a.example/{username}", check: "status", tier: 1, category: "other" };
+  it("accepts a valid hash list", () => {
+    expect(parseRuleSet({ ...base, rules: [rule], optOut: ["a".repeat(64)] })).not.toBeNull();
+  });
+  it("rejects a malformed hash list", () => {
+    expect(parseRuleSet({ ...base, rules: [rule], optOut: ["nope"] })).toBeNull();
+  });
+});

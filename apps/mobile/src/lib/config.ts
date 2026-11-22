@@ -9,6 +9,7 @@ type Extra = {
   revenueCatGoogleKey?: string;
   revenueCatEntitlement?: string;
   rulesUrl?: string;
+  apiUrl?: string;
   websiteUrl?: string;
   supportEmail?: string;
 };
@@ -29,6 +30,7 @@ export const revenueCatKey: string =
 export const entitlementId = extra.revenueCatEntitlement || "pro";
 
 export const rulesUrl = extra.rulesUrl ?? "";
+export const apiUrl = (extra.apiUrl ?? "").replace(/\/+$/, "");
 export const websiteUrl = extra.websiteUrl ?? "";
 export const supportEmail = extra.supportEmail ?? "";
 

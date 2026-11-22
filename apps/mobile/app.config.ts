@@ -103,6 +103,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     revenueCatEntitlement: env("REVENUECAT_ENTITLEMENT", "pro"),
     // Optional URL of a newer rule set (same format as packages/core/rules/app-rules.json).
     rulesUrl: env("RULES_URL"),
+    // Base URL of the website server (Open SaaS / Wasp), e.g. https://api.example.com.
+    // Empty = account features hidden, the app works fully offline-first without login.
+    apiUrl: env("API_URL"),
     websiteUrl: env("WEBSITE_URL"),
     supportEmail: env("SUPPORT_EMAIL"),
     eas: env("EAS_PROJECT_ID") ? { projectId: env("EAS_PROJECT_ID") } : undefined,

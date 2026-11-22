@@ -39,6 +39,8 @@ export interface RuleSet {
   popular: number;
   source: { project: string; file: string; sha256: string };
   rules: Rule[];
+  /** SHA-256 (hex) of lowercased usernames whose owners objected to checks (Art. 21 GDPR). */
+  optOut?: string[];
 }
 
 export type Status = "taken" | "available" | "uncertain" | "invalid";

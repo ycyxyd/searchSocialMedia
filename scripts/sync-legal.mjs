@@ -18,6 +18,9 @@ for (const f of files) {
   docs[f.replace(/\.md$/, "")] = text;
 }
 
+// Open source notices for the app's licenses screen.
+docs.licenses = readFileSync(join(root, "detector/THIRD_PARTY_NOTICES.md"), "utf8");
+
 const mobileFile = join(root, "apps/mobile/src/legal/content.ts");
 mkdirSync(dirname(mobileFile), { recursive: true });
 writeFileSync(

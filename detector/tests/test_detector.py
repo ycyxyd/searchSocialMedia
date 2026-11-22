@@ -200,3 +200,16 @@ def test_app_export_filters():
     assert [r["id"] for r in out] == ["a"]
     assert out[0]["popular"] is True and out[0]["category"] == "social"
     assert "test" not in out[0]
+
+
+def test_opt_out_list(tmp_path):
+    from gns.export_app_rules import read_opt_out
+
+    f = tmp_path / "opt-out.sha256.txt"
+    h = "a" * 64
+    f.write_text(f"# comment\n{h.upper()}  # owner request\n\n{h}\n", encoding="utf-8")
+    assert read_opt_out(f) == [h]
+    assert read_opt_out(tmp_path / "missing.txt") == []
+    f.write_text("not-a-hash\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        read_opt_out(f)

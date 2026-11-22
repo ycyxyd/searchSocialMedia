@@ -10,6 +10,7 @@ Usage:
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -77,6 +78,24 @@ def export(rules: list[dict]) -> list[dict]:
     return out
 
 
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+
+
+def read_opt_out(path: Path) -> list[str]:
+    """SHA-256 hashes of usernames whose owners objected (one per line, # comments)."""
+    if not path.exists():
+        return []
+    out: set[str] = set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        h = line.split("#", 1)[0].strip().lower()
+        if not h:
+            continue
+        if not HEX64.match(h):
+            raise ValueError(f"invalid opt-out hash in {path}: {h!r}")
+        out.add(h)
+    return sorted(out)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) != 3:
         print(__doc__)
@@ -90,6 +109,7 @@ def main(argv: list[str]) -> int:
         "count": len(rules),
         "popular": sum(bool(r.get("popular")) for r in rules),
         "rules": rules,
+        "optOut": read_opt_out(src.parent / "opt-out.sha256.txt"),
     }
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

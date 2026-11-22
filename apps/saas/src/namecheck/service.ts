@@ -32,8 +32,9 @@ export function sha256(text: string): string {
   return createHash("sha256").update(text).digest("hex");
 }
 
+// Hashes from the shipped rule set plus NAMECHECK_OPT_OUT_SHA256 (comma separated) for immediate effect.
 const optOut = new Set(
-  env.NAMECHECK_OPT_OUT_SHA256.split(",")
+  [...(bundledRuleSet.optOut ?? []), ...env.NAMECHECK_OPT_OUT_SHA256.split(",")]
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean),
 );

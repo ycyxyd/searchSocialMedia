@@ -30,7 +30,9 @@ export function parseRuleSet(data: unknown): RuleSet | null {
       r.url.startsWith("https://") &&
       (r.check === "status" || r.check === "message" || r.check === "redirect"),
   );
-  return ok ? (d as RuleSet) : null;
+  const optOutOk =
+    d.optOut === undefined || (Array.isArray(d.optOut) && d.optOut.every((h) => typeof h === "string" && /^[0-9a-f]{64}$/i.test(h)));
+  return ok && optOutOk ? (d as RuleSet) : null;
 }
 
 /** Newer version wins. Versions are dates like 2026.11.11. */

@@ -2,7 +2,7 @@ import { BetaAnalyticsDataClient } from "@google-analytics/data";
 import { env } from "wasp/server";
 
 const PRIVATE_KEY = Buffer.from(
-  env.GOOGLE_ANALYTICS_PRIVATE_KEY,
+  env.GOOGLE_ANALYTICS_PRIVATE_KEY ?? "",
   "base64",
 ).toString("utf-8");
 
