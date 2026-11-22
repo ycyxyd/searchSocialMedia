@@ -58,6 +58,15 @@ EMAIL_PROVIDER=Dummy wasp start          # emails are printed to the console
 
 ## 5. Deploy the website (Fly.io example)
 
+Prepared on 2026-11-22: Supabase project `globalnamesearch` (eu-central-1) as database, and in WSL
+Ubuntu-24.04 Node 24, Wasp 0.26.1 and flyctl, repo in `~/work/searchSocialMedia`. Remaining:
+`flyctl auth login`, then run `bash scripts/deploy-fly.sh` in WSL. It creates the Fly apps on first run,
+asks for the Supabase session pooler URL, Brevo SMTP login and key, Paddle values, stages them as Fly
+secrets and deploys. The site is then at https://globalnamesearch-client.fly.dev until your own domain
+is connected. Commit the generated `fly-server.toml` and `fly-client.toml`.
+
+Manual alternative:
+
 ```bash
 cd apps/saas
 export EMAIL_FROM=no-reply@your-domain
