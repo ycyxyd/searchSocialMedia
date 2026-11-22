@@ -1,0 +1,35 @@
+{
+  "_comment": "Shared classify cases. Run by packages/core (vitest) and detector (pytest) so both engines decide the same way.",
+  "rules": {
+    "status": { "id": "s", "name": "S", "url": "https://s.test/{username}", "check": "status", "tier": 1, "category": "other" },
+    "status403ok": { "id": "s2", "name": "S2", "url": "https://s2.test/{username}", "check": "status", "tier": 1, "category": "other", "ignore403": true },
+    "message": {
+      "id": "m", "name": "M", "url": "https://m.test/u/{username}", "check": "message", "tier": 1, "category": "other",
+      "presence": ["\"name\":"], "absence": ["Not Found"], "errors": { "captcha-page": "Captcha" }
+    },
+    "absenceOnly": {
+      "id": "a", "name": "A", "url": "https://a.test/{username}", "check": "message", "tier": 1, "category": "other",
+      "absence": ["Not Found"]
+    }
+  },
+  "cases": [
+    { "rule": "status", "status": 200, "body": "", "expect": "taken" },
+    { "rule": "status", "status": 404, "body": "", "expect": "available" },
+    { "rule": "status", "status": 410, "body": "", "expect": "available" },
+    { "rule": "status", "status": 403, "body": "", "expect": "uncertain" },
+    { "rule": "status", "status": 429, "body": "", "expect": "uncertain" },
+    { "rule": "status", "status": 503, "body": "", "expect": "uncertain" },
+    { "rule": "status", "status": 302, "body": "", "expect": "uncertain" },
+    { "rule": "status403ok", "status": 403, "body": "", "expect": "uncertain" },
+    { "rule": "message", "status": 200, "body": "{\"name\": \"x\"}", "expect": "taken" },
+    { "rule": "message", "status": 200, "body": "Not Found", "expect": "available" },
+    { "rule": "message", "status": 404, "body": "Not Found", "expect": "available" },
+    { "rule": "message", "status": 200, "body": "\"name\": Not Found", "expect": "available" },
+    { "rule": "message", "status": 200, "body": "<html>login wall</html>", "expect": "uncertain" },
+    { "rule": "message", "status": 200, "body": "captcha-page", "expect": "uncertain" },
+    { "rule": "message", "status": 429, "body": "", "expect": "uncertain" },
+    { "rule": "absenceOnly", "status": 200, "body": "some profile", "expect": "taken" },
+    { "rule": "absenceOnly", "status": 200, "body": "Not Found", "expect": "available" },
+    { "rule": "absenceOnly", "status": 302, "body": "", "expect": "uncertain" }
+  ]
+}

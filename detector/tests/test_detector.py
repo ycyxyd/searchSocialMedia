@@ -170,3 +170,33 @@ def test_shipped_rules_have_no_sensitive_sites():
     assert len({r["id"] for r in rules}) == len(rules)
     assert all("{username}" in r["url"] for r in rules)
     assert select_rules(rules, max_tier=1)
+
+
+# --- parity with the TypeScript core ---------------------------------------
+
+VECTORS = json.loads((ROOT.parent / "packages" / "core" / "test" / "vectors.json").read_text(encoding="utf-8"))
+CHECK_MAP = {"status": "status", "message": "message", "redirect": "redirect"}
+
+
+@pytest.mark.parametrize("case", VECTORS["cases"], ids=lambda c: f"{c['rule']}-{c['status']}-{c['expect']}")
+def test_shared_vectors(case):
+    rule = dict(VECTORS["rules"][case["rule"]])
+    rule["check"] = CHECK_MAP[rule["check"]]
+    assert classify(rule, case["status"], case["body"], "")[0] == case["expect"]
+
+
+def test_app_export_filters():
+    from gns.export_app_rules import export
+
+    base = {"check": "status", "tags": ["social"], "test": {"unclaimed": "n"}}
+    rules = [
+        dict(base, id="a", name="Instagram", url="https://a.test/{username}", main="https://a.test/", tier=1),
+        dict(base, id="b", name="B", url="https://a.test/x/{username}", main="https://www.a.test/", tier=1),
+        dict(base, id="c", name="C", url="http://c.test/{username}", main="http://c.test/", tier=1),
+        dict(base, id="d", name="D", url="https://d.test/{username}", main="https://d.test/", tier=1, protection=["cf_js_challenge"]),
+        dict(base, id="e", name="E", url="https://e.test/{username}", main="https://e.test/", tier=3),
+    ]
+    out = export(rules)
+    assert [r["id"] for r in out] == ["a"]
+    assert out[0]["popular"] is True and out[0]["category"] == "social"
+    assert "test" not in out[0]
