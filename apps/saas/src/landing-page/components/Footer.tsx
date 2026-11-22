@@ -53,6 +53,16 @@ export function Footer({
                   </a>
                 </li>
               ))}
+              <li>
+                {/* vanilla-cookieconsent opens its settings for elements with this attribute */}
+                <button
+                  type="button"
+                  data-cc="show-preferencesModal"
+                  className="text-sm leading-6 text-gray-600 hover:text-gray-900 dark:text-white"
+                >
+                  Cookie settings
+                </button>
+              </li>
             </ul>
           </div>
         </div>

@@ -30,7 +30,7 @@ import {
 const emailAuthMethod: EmailAuthConfig = {
   fromField: {
     name: "globalNameSearch",
-    email: "no-reply@example.com",
+    email: process.env.EMAIL_FROM ?? "no-reply@example.com",
   },
   emailVerification: {
     clientRoute: "EmailVerificationRoute",

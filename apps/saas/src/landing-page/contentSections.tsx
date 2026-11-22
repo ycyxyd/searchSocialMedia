@@ -1,166 +1,101 @@
-import daBoiAvatar from "../client/static/da-boi.webp";
-import kivo from "../client/static/examples/kivo.webp";
-import messync from "../client/static/examples/messync.webp";
-import microinfluencerClub from "../client/static/examples/microinfluencers.webp";
-import promptpanda from "../client/static/examples/promptpanda.webp";
-import reviewradar from "../client/static/examples/reviewradar.webp";
-import scribeist from "../client/static/examples/scribeist.webp";
-import searchcraft from "../client/static/examples/searchcraft.webp";
-import { BlogUrl, DocsUrl } from "../shared/common";
 import type { GridFeature } from "./components/FeaturesGrid";
 
+// Site URL used in metadata. Set REACT_APP_PUBLIC_SITE_URL when you know the domain.
 export const features: GridFeature[] = [
   {
-    name: "Cool Feature 1",
-    description: "Your feature",
-    emoji: "🤝",
-    href: DocsUrl,
-    size: "small",
-  },
-  {
-    name: "Cool Feature 2",
-    description: "Feature description",
-    emoji: "🔐",
-    href: DocsUrl,
-    size: "small",
-  },
-  {
-    name: "Cool Feature 3",
-    description: "Describe your cool feature here",
-    emoji: "🥞",
-    href: DocsUrl,
-    size: "medium",
-  },
-  {
-    name: "Cool Feature 4",
-    description: "Describe your cool feature here",
-    emoji: "💸",
-    href: DocsUrl,
+    name: "600+ sites in one check",
+    description: "Social networks, video, music, developer and creator platforms, checked at once.",
+    emoji: "🔎",
+    href: "/check",
     size: "large",
   },
   {
-    name: "Cool Feature 5",
-    description: "Describe your cool feature here",
-    emoji: "💼",
-    href: DocsUrl,
-    size: "large",
-  },
-  {
-    name: "Cool Feature 6",
-    description: "It is cool",
-    emoji: "📈",
-    href: DocsUrl,
-    size: "small",
-  },
-  {
-    name: "Cool Feature 7",
-    description: "Cool feature",
-    emoji: "📧",
-    href: DocsUrl,
-    size: "small",
-  },
-  {
-    name: "Cool Feature 8",
-    description: "Describe your cool feature here",
-    emoji: "🤖",
-    href: DocsUrl,
+    name: "Domains and trademarks",
+    description: "See if .com, .de, .io and more are free, with links to the official trademark registers.",
+    emoji: "🌐",
+    href: "/check",
     size: "medium",
   },
   {
-    name: "Cool Feature 9",
-    description: "Describe your cool feature here",
-    emoji: "🚀",
-    href: DocsUrl,
+    name: "Name ideas",
+    description: "Name taken? Get variations to try right away.",
+    emoji: "💡",
+    href: "/check",
+    size: "small",
+  },
+  {
+    name: "Privacy first",
+    description: "Only availability is checked. Profile content is never read, shown or stored.",
+    emoji: "🔒",
+    href: "/privacy",
     size: "medium",
   },
-];
-
-export const testimonials = [
   {
-    name: "Da Boi",
-    role: "Wasp Mascot",
-    avatarSrc: daBoiAvatar,
-    socialUrl: "https://twitter.com/wasplang",
-    quote: "I don't even know how to code. I'm just a plushie.",
+    name: "Web, iPhone and Android",
+    description: "One account and one membership on every device.",
+    emoji: "📱",
+    href: "/pricing",
+    size: "small",
   },
   {
-    name: "Mr. Foobar",
-    role: "Founder @ Cool Startup",
-    avatarSrc: daBoiAvatar,
-    socialUrl: "",
-    quote: "This product makes me cooler than I already am.",
-  },
-  {
-    name: "Jamie",
-    role: "Happy Customer",
-    avatarSrc: daBoiAvatar,
-    socialUrl: "#",
-    quote: "My cats love it!",
+    name: "Owner opt-out",
+    description: "Own a username and do not want it checked? We exclude it on request.",
+    emoji: "✋",
+    href: "/privacy#3-name-checks",
+    size: "small",
   },
 ];
 
 export const faqs = [
   {
     id: 1,
-    question: "Whats the meaning of life?",
-    answer: "42.",
-    href: "https://en.wikipedia.org/wiki/42_(number)",
+    question: "How does the check work?",
+    answer:
+      "For each site we request the public profile address for your name without logging in. If the page exists, the name is taken. If the site reports that no such account exists, the name is available. Sites that block the request are shown as unclear.",
+  },
+  {
+    id: 2,
+    question: "Is a name shown as available guaranteed to be free?",
+    answer:
+      "No. Names can be reserved, banned or recently deleted, and sites change. Treat the result as a strong hint and register the name on the site to be sure.",
+  },
+  {
+    id: 3,
+    question: "What is free and what is Pro?",
+    answer:
+      "Checking popular platforms, domains and trademarks is free. With a free account you get a few full scans of all sites per day. Pro has unlimited full scans, no ads in the app, an unlimited watchlist and CSV export.",
+  },
+  {
+    id: 4,
+    question: "Do you store the names I check?",
+    answer:
+      "No. Names are sent to the checked sites to look up the profile address and are not stored or logged by us.",
+  },
+  {
+    id: 5,
+    question: "Can I use it to find out about a person?",
+    answer:
+      "No. The service is for checking names you want to use yourself. Tracking, monitoring or researching people is not allowed by our terms, and we never show profile content.",
+  },
+  {
+    id: 6,
+    question: "My username should not be checked. What can I do?",
+    answer:
+      "Send us the name and a link that shows it is yours. We add it to our exclusion list, and checks for it are refused.",
+    href: "/privacy",
   },
 ];
 
 export const footerNavigation = {
   app: [
-    { name: "Documentation", href: DocsUrl },
-    { name: "Blog", href: BlogUrl },
+    { name: "Check a name", href: "/check" },
+    { name: "Pricing", href: "/pricing" },
   ],
   company: [
-    { name: "About", href: "https://wasp.sh" },
-    { name: "Privacy", href: "#" },
-    { name: "Terms of Service", href: "#" },
+    { name: "Privacy", href: "/privacy" },
+    { name: "Datenschutz", href: "/datenschutz" },
+    { name: "Terms", href: "/terms" },
+    { name: "AGB", href: "/agb" },
+    { name: "Imprint", href: "/imprint" },
   ],
 };
-
-export const examples = [
-  {
-    name: "Example #1",
-    description: "Describe your example here.",
-    imageSrc: kivo,
-    href: "#",
-  },
-  {
-    name: "Example #2",
-    description: "Describe your example here.",
-    imageSrc: messync,
-    href: "#",
-  },
-  {
-    name: "Example #3",
-    description: "Describe your example here.",
-    imageSrc: microinfluencerClub,
-    href: "#",
-  },
-  {
-    name: "Example #4",
-    description: "Describe your example here.",
-    imageSrc: promptpanda,
-    href: "#",
-  },
-  {
-    name: "Example #5",
-    description: "Describe your example here.",
-    imageSrc: reviewradar,
-    href: "#",
-  },
-  {
-    name: "Example #6",
-    description: "Describe your example here.",
-    imageSrc: scribeist,
-    href: "#",
-  },
-  {
-    name: "Example #7",
-    description: "Describe your example here.",
-    imageSrc: searchcraft,
-    href: "#",
-  },
-];

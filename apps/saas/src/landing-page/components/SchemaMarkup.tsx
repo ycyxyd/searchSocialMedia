@@ -6,13 +6,13 @@ const schema = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      "@id": "https://your-saas-app.com/#software",
-      name: "Your Open SaaS App",
-      description: "Your apps main description and features.",
-      url: "https://your-saas-app.com",
+      "@id": "https://globalnamesearch.example/#software",
+      name: "globalNameSearch",
+      description: "Check if a username, brand or project name is still available on 600+ sites, domains and trademark registers.",
+      url: "https://globalnamesearch.example",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cross-platform",
-      image: "https://your-saas-app.com/public-banner.webp",
+      image: "https://globalnamesearch.example/public-banner.webp",
       offers: {
         "@type": "Offer",
         price: "0",
@@ -21,10 +21,10 @@ const schema = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://your-saas-app.com/#website",
-      url: "https://your-saas-app.com",
-      name: "Your Open SaaS App",
-      description: "Your apps main description and features.",
+      "@id": "https://globalnamesearch.example/#website",
+      url: "https://globalnamesearch.example",
+      name: "globalNameSearch",
+      description: "Check if a username, brand or project name is still available on 600+ sites, domains and trademark registers.",
     },
   ],
 };
