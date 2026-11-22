@@ -33,11 +33,11 @@ cd apps/saas
 cp .env.server.example .env.server      # fill Paddle sandbox values, see section 3
 cp .env.client.example .env.client
 wasp start db                            # terminal 1
-wasp db migrate-dev --name init          # terminal 2, creates migrations/ (commit this folder!)
+wasp db migrate-dev                      # terminal 2, applies migrations/
 EMAIL_PROVIDER=Dummy wasp start          # emails are printed to the console
 ```
 
-- [ ] `migrations/` created and committed. Production deploys apply only committed migrations, so without this step the production database has no tables.
+- [x] `migrations/20261122140000_init` is committed (generated with `prisma migrate diff` from the Wasp schema and tested on Postgres). `wasp db migrate-dev` locally then only applies it. After every later change to `schema.prisma` run `wasp db migrate-dev --name <change>` and commit the new folder, because production deploys apply only committed migrations.
 - [ ] Sign up, confirm email from the console link, run a check on /check, open /pricing and /account
 - [ ] `npm run test:server` in apps/saas passes
 
