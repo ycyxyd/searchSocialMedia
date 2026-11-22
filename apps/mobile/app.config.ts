@@ -32,7 +32,6 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     bundleIdentifier: BUNDLE_ID,
     supportsTablet: true,
-    config: { usesNonExemptEncryption: false },
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
       CFBundleAllowMixedLocalizations: true,
@@ -72,6 +71,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   plugins: [
     "expo-router",
+    "expo-system-ui",
     "expo-localization",
     "expo-web-browser",
     "expo-sharing",
@@ -88,6 +88,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         androidAppId: env("ADMOB_ANDROID_APP_ID", TEST_ADMOB_ANDROID_APP_ID),
         iosAppId: env("ADMOB_IOS_APP_ID", TEST_ADMOB_IOS_APP_ID),
         delayAppMeasurementInit: true,
+        // Google's own SKAdNetwork ID. Add the full list from Google's AdMob iOS docs before release
+        // if you enable third-party bidding (see docs/release/RELEASE_CHECKLIST.md).
+        skAdNetworkItems: ["cstr6suwn9.skadnetwork"],
       },
     ],
     ["expo-build-properties", { android: { usesCleartextTraffic: false } }],

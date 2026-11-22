@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main, release-v1]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  detector:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "detector[dev]"
+      - run: python -m pytest -q
+        working-directory: detector
+
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: packages/core
+      - run: npm run typecheck && npm test
+        working-directory: packages/core
+      - name: Generated copies are up to date
+        run: |
+          node scripts/sync-core.mjs
+          node scripts/sync-legal.mjs
+          git diff --exit-code -- apps/saas/src/gns-core apps/saas/src/legal/content apps/mobile/src/legal/content.ts
+
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npm run typecheck && npm run lint && npm test
+        working-directory: apps/mobile
+        env:
+          CI: "1"
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm i -g @wasp.sh/wasp-cli@0.26.1
+      - run: wasp compile
+        working-directory: apps/saas
+      - run: npx tsc --noEmit && npm run test:server
+        working-directory: apps/saas

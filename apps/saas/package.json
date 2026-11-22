@@ -1,6 +1,9 @@
 {
   "name": "globalnamesearch-web",
   "type": "module",
+  "scripts": {
+    "test:server": "vitest run -c vitest.server.config.ts"
+  },
   "workspaces": [
     ".wasp/out/*",
     ".wasp/out/sdk/wasp"
