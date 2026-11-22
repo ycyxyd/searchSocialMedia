@@ -56,12 +56,37 @@ def host(rule: dict) -> str:
     return h.removeprefix("www.")
 
 
-def export(rules: list[dict]) -> list[dict]:
+TRANSIENT = ("timeout", "server_http_", "blocked_http_429", "network:ReadTimeout", "network:RemoteProtocolError")
+
+
+def quality_verdict(result: list | None, popular: bool) -> str | None:
+    """Why a rule should be left out of the app, based on the last selfcheck, or None to keep it.
+
+    result is [first_pass_ok, second_pass_ok, reason, claimed_status, unclaimed_status].
+    - Wrong answers (a known name reads as free, or a random name reads as taken) are always dropped.
+    - Rules that only ever return "uncertain" (blocked, markers outdated) are dropped unless popular,
+      because users expect to see popular sites, shown as "unclear" with a link.
+    - Transient failures (timeouts, 5xx, rate limits) are kept.
+    """
+    if result is None or result[0] or result[1]:
+        return None
+    reason = str(result[2])
+    if reason.startswith("c="):
+        return "wrong_result"
+    if popular or reason.startswith(TRANSIENT):
+        return None
+    return "always_uncertain"
+
+
+def export(rules: list[dict], quality: dict | None = None) -> list[dict]:
     seen: set[str] = set()
     popular = {n.lower() for n in POPULAR}
+    quality = quality or {}
     out = []
     for r in rules:  # already sorted by tier, then rank
         if r["tier"] > 2 or UNPASSABLE & set(r.get("protection", [])):
+            continue
+        if quality_verdict(quality.get(r["id"]), r["name"].lower() in popular):
             continue
         # iOS (ATS) and Android block cleartext HTTP by default.
         if not r["url"].startswith("https://") or not (r.get("probe") or "https://").startswith("https://"):
@@ -102,9 +127,14 @@ def main(argv: list[str]) -> int:
         return 2
     src, dst = Path(argv[1]), Path(argv[2])
     data = json.loads(src.read_text(encoding="utf-8"))
-    rules = export(data["rules"])
+    qfile = src.parent / "selfcheck-summary.json"
+    qdata = json.loads(qfile.read_text(encoding="utf-8")) if qfile.exists() else {}
+    quality = qdata.get("results", {})
+    # A new selfcheck changes the exported set, so it also bumps the version apps compare.
+    version = max(data["version"], str(qdata.get("date", "")).replace("-", "."))
+    rules = export(data["rules"], quality)
     payload = {
-        "version": data["version"],
+        "version": version,
         "source": data["source"],
         "count": len(rules),
         "popular": sum(bool(r.get("popular")) for r in rules),

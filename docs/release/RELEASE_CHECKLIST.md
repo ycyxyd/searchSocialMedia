@@ -79,6 +79,13 @@ REACT_APP_PADDLE_CLIENT_TOKEN=live_... REACT_APP_PADDLE_SANDBOX_MODE=false \
 
 ## 6. Detector selfcheck (home network)
 
+Done on 2026-11-22 from a residential connection in Germany: 418 of 769 tier 1+2 rules passed, failures
+re-run once. Results are in `detector/rules/selfcheck-summary.json`; the exporter uses them and ships
+411 rules to app and website. Dropped: rules with wrong answers (37) and rules that only ever return
+"unclear" (except popular sites, which stay and show "unclear" with a link). Not yet working from this
+network: Instagram (429), Reddit (403), TikTok and Pinterest (markers outdated), LinkedIn (999),
+Behance, Tumblr, Flickr. Bandcamp and Dribbble were dropped. Repeat monthly:
+
 ```bash
 cd detector
 pip install -e .

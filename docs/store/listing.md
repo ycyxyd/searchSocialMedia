@@ -30,7 +30,7 @@ Type a name and the app checks popular social networks, video and music platform
 
 What you get
 - Popular platforms checked for free, no account needed
-- All 600+ sites with one short rewarded ad per name, or unlimited with Pro
+- All 400+ sites with one short rewarded ad per name, or unlimited with Pro
 - Domain check for .com, .net, .org, .io, .app, .de and .co
 - Quick links to official trademark registers (DPMA, EUIPO, WIPO, USPTO)
 - Name ideas when your first choice is gone
@@ -75,7 +75,7 @@ Gib einen Namen ein und die App prüft beliebte soziale Netzwerke, Video- und Mu
 
 Das bekommst du
 - Beliebte Plattformen kostenlos prüfen, ohne Konto
-- Alle über 600 Seiten mit einer kurzen Werbung pro Name oder unbegrenzt mit Pro
+- Alle über 400 Seiten mit einer kurzen Werbung pro Name oder unbegrenzt mit Pro
 - Domain-Prüfung für .com, .net, .org, .io, .app, .de und .co
 - Direkte Links zu amtlichen Markenregistern (DPMA, EUIPO, WIPO, USPTO)
 - Namensideen, wenn dein Wunschname vergeben ist
@@ -120,7 +120,7 @@ Datenschutz: https://[WEBSITE_DOMAIN]/datenschutz
 
 主要功能
 - 免费查询热门平台，无需注册
-- 每个名称观看一段短广告即可查询全部 600 多个网站，Pro 会员不限次数
+- 每个名称观看一段短广告即可查询全部 400 多个网站，Pro 会员不限次数
 - 查询 .com、.net、.org、.io、.app、.de、.co 域名
 - 一键打开官方商标检索（DPMA、EUIPO、WIPO、USPTO）
 - 名称被占用时提供备选建议

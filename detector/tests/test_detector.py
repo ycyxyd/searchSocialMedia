@@ -213,3 +213,14 @@ def test_opt_out_list(tmp_path):
     f.write_text("not-a-hash\n", encoding="utf-8")
     with pytest.raises(ValueError):
         read_opt_out(f)
+
+
+def test_quality_verdict():
+    from gns.export_app_rules import quality_verdict
+
+    assert quality_verdict(None, False) is None
+    assert quality_verdict([1, 0, "ok", "taken", "available"], False) is None
+    assert quality_verdict([0, 0, "c=available,u=available", "available", "available"], True) == "wrong_result"
+    assert quality_verdict([0, 0, "blocked_http_403", "uncertain", "uncertain"], False) == "always_uncertain"
+    assert quality_verdict([0, 0, "blocked_http_403", "uncertain", "uncertain"], True) is None
+    assert quality_verdict([0, 0, "timeout", "uncertain", "uncertain"], False) is None

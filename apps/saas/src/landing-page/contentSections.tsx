@@ -3,7 +3,7 @@ import type { GridFeature } from "./components/FeaturesGrid";
 // Site URL used in metadata. Set REACT_APP_PUBLIC_SITE_URL when you know the domain.
 export const features: GridFeature[] = [
   {
-    name: "600+ sites in one check",
+    name: "400+ sites in one check",
     description: "Social networks, video, music, developer and creator platforms, checked at once.",
     emoji: "🔎",
     href: "/check",

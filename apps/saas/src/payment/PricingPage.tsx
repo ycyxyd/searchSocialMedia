@@ -40,7 +40,7 @@ export const paymentPlanCards: Record<PaymentPlanId, PaymentPlanCard> = {
     price: "€4.99",
     description: "Billed monthly. Cancel any time.",
     features: [
-      "Every check covers all 600+ sites",
+      "Every check covers all 400+ sites",
       "No ads on web and in the app",
       "Unlimited watchlist in the app",
       "Export results as CSV",

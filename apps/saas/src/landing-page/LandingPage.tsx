@@ -16,7 +16,7 @@ export function LandingPage() {
               Is your name still free?
             </h1>
             <p className="text-muted-foreground mx-auto mt-6 max-w-2xl text-lg leading-8">
-              Check a username, brand or project name on Instagram, TikTok, YouTube, GitHub and 600+ other sites,
+              Check a username, brand or project name on YouTube, GitHub, Twitch, Spotify and 400+ other sites,
               plus domains and trademarks. Only availability is checked; profile content is never read or stored.
             </p>
           </div>

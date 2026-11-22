@@ -134,21 +134,9 @@ export const popularPlatforms: Platform[] = [
   "category": "social"
  },
  {
-  "id": "bandcamp",
-  "name": "Bandcamp",
-  "main": "https://www.bandcamp.com/",
-  "category": "social"
- },
- {
   "id": "imgur",
   "name": "Imgur",
   "main": "https://imgur.com",
-  "category": "social"
- },
- {
-  "id": "dribbble",
-  "name": "Dribbble",
-  "main": "https://dribbble.com/",
   "category": "social"
  },
  {
@@ -176,4 +164,4 @@ export const popularPlatforms: Platform[] = [
   "category": "social"
  }
 ];
-export const totalSiteCount = 627;
+export const totalSiteCount = 411;

@@ -8,7 +8,7 @@ const schema = {
       "@type": "SoftwareApplication",
       "@id": "https://globalnamesearch.example/#software",
       name: "globalNameSearch",
-      description: "Check if a username, brand or project name is still available on 600+ sites, domains and trademark registers.",
+      description: "Check if a username, brand or project name is still available on 400+ sites, domains and trademark registers.",
       url: "https://globalnamesearch.example",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Cross-platform",
@@ -24,7 +24,7 @@ const schema = {
       "@id": "https://globalnamesearch.example/#website",
       url: "https://globalnamesearch.example",
       name: "globalNameSearch",
-      description: "Check if a username, brand or project name is still available on 600+ sites, domains and trademark registers.",
+      description: "Check if a username, brand or project name is still available on 400+ sites, domains and trademark registers.",
     },
   ],
 };

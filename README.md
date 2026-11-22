@@ -1,6 +1,6 @@
 # searchSocialMedia (globalNameSearch)
 
-Username availability checker for creators and brands. Checks whether a name is free on 600+
+Username availability checker for creators and brands. Checks whether a name is free on 400+
 websites, which domains are registered, and links to official trademark searches. Only the status
 per site is returned, never profile content.
 

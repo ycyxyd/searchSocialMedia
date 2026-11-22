@@ -4,7 +4,7 @@ import { type App } from "@wasp.sh/spec";
 // (also in src/landing-page/components/SchemaMarkup.tsx and public/robots.txt).
 const SITE = "https://globalnamesearch.example";
 const DESCRIPTION =
-  "Check if a username, brand or project name is still available on Instagram, TikTok, YouTube, GitHub and 600+ sites, plus domains and trademarks.";
+  "Check if a username, brand or project name is still available on YouTube, GitHub, Twitch, Spotify and 400+ sites, plus domains and trademarks.";
 
 export const head: App["head"] = [
   "<link rel='icon' href='/favicon.ico' />",

@@ -5,7 +5,7 @@ import { NameChecker } from "./NameChecker";
 
 export function NameCheckPage() {
   useEffect(() => {
-    document.title = "Username checker: is your name free on Instagram, TikTok and 600+ sites?";
+    document.title = "Username checker: is your name free on YouTube, GitHub, Twitch and 400+ sites?";
   }, []);
   const initial = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("name") ?? "";
 
